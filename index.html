@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="果园小径：老家两亩果树认养意向 + 当季鲜果预售锁位。看得见来源，先付小额意向金试意向。" />
+<title>先认一棵树，再谈吃果 · 果园小径</title>
+<style>
+:root{
+  --ink:#1a2e22; --muted:#5a6e62; --line:#c9d9cf; --bg:#eef5f0; --card:#fff;
+  --acc:#2f6b52; --acc2:#5a9a6a; --warn:#9a5b12; --danger:#b42318; --soft:#e3f3ea;
+  --font:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#e8f4ec,#f4f7f2 45%,#eef5f0)}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit}
+.app{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.hero{margin:0 -16px 14px;padding:22px 16px 18px;background:linear-gradient(135deg,#1e4d3a,#2f6b52 55%,#5a9a6a);color:#f3faf5}
+.hero .badge{display:inline-block;font-size:.72rem;font-weight:700;background:#d8e8dc;color:#1e4d3a;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:1.45rem;line-height:1.35;color:#fff}
+.hero p{margin:0;font-size:.9rem;line-height:1.5;color:#d7eadc}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .cta a{text-decoration:none;font-weight:600;font-size:.9rem;background:#fff;color:#1e4d3a;border-radius:8px;padding:10px 14px}
+.hero .cta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.bound{background:#fff8ef;border:1px solid #e6d2b5;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.9rem;line-height:1.55}
+.bound strong{color:var(--warn)}
+.bound ul{margin:8px 0 0;padding-left:18px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.jump a{font-size:.82rem;text-decoration:none;color:var(--acc);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.stat3 .s{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat3 b{display:block;font-size:1.2rem;color:var(--acc)}
+.stat3 span{font-size:.72rem;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+section h2{font-size:1.05rem;margin:0 0 10px}
+section h3{font-size:.95rem;margin:12px 0 8px;color:#2a4a34}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.85rem;color:var(--muted);cursor:pointer}
+.chips button.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+label.item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #dde8e1;font-size:.94rem;line-height:1.45}
+label.item:last-child{border-bottom:0}
+label.item .tip{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+input[type=checkbox]{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:600}
+button.sec{background:#4a7460;color:#fff;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line);border-radius:8px;padding:11px 16px;cursor:pointer}
+.hint{font-size:.84rem;color:var(--muted);margin-top:8px;line-height:1.45}
+.ok{color:#1f6b3a;font-size:.9rem;margin-top:8px}
+.err{color:var(--danger);font-size:.9rem;margin-top:8px}
+.bar{height:10px;background:#e2ebe4;border-radius:999px;overflow:hidden;margin-bottom:10px}
+.bar>i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.progress-meta{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.redflag{border-left:3px solid var(--danger);background:#fff5f4;padding:10px 12px;margin:0 0 8px;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5}
+.tier{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;background:#f7faf7}
+.tier b{color:var(--acc)}
+.tier .price{font-size:1.15rem;font-weight:700;color:#1e4d3a}
+.quote{background:#f4faf6;border-left:3px solid var(--acc2);padding:10px 12px;margin:8px 0;font-size:.9rem;line-height:1.5;color:#334a39}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.week button{padding:8px 0;border-radius:8px;border:1px solid var(--line);background:#f7faf7;font-size:.78rem;cursor:pointer}
+.week button.done{background:#d7eadc;border-color:#9fc3a8}
+.week button.today{outline:2px solid var(--acc);outline-offset:1px}
+.faq details{border-top:1px dashed #e2ebe4;padding:10px 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:8px 0 0;font-size:.9rem;line-height:1.55;color:#334a39}
+ul.list,ol.steps{margin:8px 0 0;padding-left:18px;line-height:1.55}
+.panel{display:none}.panel.on{display:block}
+footer{margin-top:18px;font-size:.8rem;color:var(--muted);line-height:1.5}
+@media(max-width:420px){.week button{font-size:.7rem;padding:7px 0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="badge">路径B · 果园小径 · 认养 / 预售轻验证</div>
+    <h1>先认一棵树，再谈吃果</h1>
+    <p>给沈阳及周边「想吃看得见来源的水果、又想让孩子接触土地」的家庭：一页认养/预售说明 + 意向锁位。果子来自我家两亩果园（父母在管）与村里熟人果农；本页只收意向草稿，不在此完成真实支付。</p>
+    <div class="cta">
+      <a href="#check">勾选意向自检</a>
+      <a class="ghost" href="#book">留下 9.9 意向锁位</a>
+    </div>
+  </header>
+
+  <div class="stat3" aria-label="本机统计">
+    <div class="s"><b id="stChecks">0</b><span>已存自检</span></div>
+    <div class="s"><b id="stDays">0</b><span>点亮天数</span></div>
+    <div class="s"><b id="stBooks">0</b><span>意向草稿</span></div>
+  </div>
+
+  <div class="bound">
+    <strong>边界（必读）：</strong>
+    <ul>
+      <li>本页验证「愿不愿意先付一笔小额意向金锁位」，不在此收款、不自动发货、不压库存。</li>
+      <li>果园是自家两亩 + 村里熟人果农；不在此宣称有机认证/农残零检出（无证书就不写）。</li>
+      <li>产量与成熟期受天气影响；认养「保底斤数」以书面确认单为准，本页只作意向。</li>
+      <li>不做产地虚假溯源图、不虚构采摘邀请人数。</li>
+    </ul>
+  </div>
+
+  <nav class="jump" aria-label="跳转">
+    <a href="#why">为什么</a>
+    <a href="#who">给谁</a>
+    <a href="#check">意向自检</a>
+    <a href="#tiers">三档产品</a>
+    <a href="#grow">生长记录样例</a>
+    <a href="#week">七日进度</a>
+    <a href="#book">意向锁位</a>
+    <a href="#faq">常见问</a>
+    <a href="#local">本机记录</a>
+  </nav>
+
+  <section id="why">
+    <h2>为什么做这一页</h2>
+    <ul class="list">
+      <li>老家好果子常常<strong>只能等地头收购商上门</strong>，价格由对方说了算。</li>
+      <li>城里家长想买「看得见来源」的水果，超市/平台往往<strong>只见果、不见园</strong>。</li>
+      <li>想让孩子接触土地，又挤不出整段时间下乡——需要<strong>轻量认养 + 生长记录</strong>。</li>
+    </ul>
+    <div class="quote">HW01 最终方向：果树认养（一棵树一年，含保底斤数、两次生长记录、一次采摘邀请）+ 当季鲜果按箱产地直发（先收定金、按顺序发货）。本周最小验证：看有没有人愿意先留 9.9 意向。</div>
+  </section>
+
+  <section id="who">
+    <h2>① 你更像哪一类？（点选，写入自检）</h2>
+    <div class="chips" id="whoChips" role="group">
+      <button type="button" data-w="沈阳家长·想溯源" class="on">沈阳家长·想溯源</button>
+      <button type="button" data-w="想带孩子接触土地">想带孩子接触土地</button>
+      <button type="button" data-w="只要当季鲜果箱">只要当季鲜果箱</button>
+      <button type="button" data-w="先观望">先观望</button>
+    </div>
+    <div id="whoTip" class="hint">沈阳家长：优先看生长照片与采摘邀请规则，再决定认养还是预售箱。</div>
+  </section>
+
+  <section id="check">
+    <h2>② 意向自检五项（勾齐才能保存）</h2>
+    <div class="progress-meta"><span>完成进度</span><span id="progText">0/5</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <label class="item"><input type="checkbox" class="ck" />我知道果子来自家两亩园/熟人果农，不是商超贴牌<span class="tip">信任靠人与记录，不靠空口号</span></label>
+    <label class="item"><input type="checkbox" class="ck" />我接受本页只收意向草稿，不在此完成支付<span class="tip">真要 9.9 锁位，线下/微信对接后再付</span></label>
+    <label class="item"><input type="checkbox" class="ck" />我理解产量受天气影响，保底斤数以确认单为准<span class="tip">本页不写「保证甜度/保证日期」</span></label>
+    <label class="item"><input type="checkbox" class="ck" />若选认养：我愿意看至少两次生长记录<span class="tip">照片+人话说明，不是刷屏营销图</span></label>
+    <label class="item"><input type="checkbox" class="ck" />我留下一句：最在意什么（价格/溯源/带娃/方便）<span class="tip">方便后续改海报与文案</span></label>
+    <div class="row"><input type="text" id="note" maxlength="80" placeholder="一句最在意的事（必填）" /></div>
+    <div class="row">
+      <button type="button" class="btn" id="btnSave">保存意向自检</button>
+      <button type="button" class="ghost" id="btnResetCk">清空勾选</button>
+    </div>
+    <div id="saveMsg" class="hint"></div>
+  </section>
+
+  <section id="tiers">
+    <h2>③ 三档说明（本页不收款）</h2>
+    <div class="tier">
+      <div class="price">¥9.9 · 意向锁位</div>
+      <b>最小验证档</b>
+      <p class="hint">先锁一个名额，不发货、不压货。课程本周只验证「有没有人愿意先付小额意向」；本页生成草稿，真实付款走微信对接。</p>
+    </div>
+    <div class="tier">
+      <div class="price">¥59 · 预售约 5 斤</div>
+      <b>当季鲜果箱</b>
+      <p class="hint">先收定金、按顺序发货；品类与成熟期以当季确认为准。</p>
+    </div>
+    <div class="tier">
+      <div class="price">¥99 · 认养一棵树 / 年</div>
+      <b>核心产品意向</b>
+      <p class="hint">含保底斤数（书面确认）、两次生长记录、一次采摘邀请（视路途与档期）。不在此承诺「包甜/包丰产」。</p>
+    </div>
+    <div class="redflag">不做的事：虚假有机认证、虚构采摘人数、本页直接扣款发货、把收购商压价故事编成「已签约多少城市订单」。</div>
+  </section>
+
+  <section id="grow">
+    <h2>④ 生长记录会怎么发（样例字段）</h2>
+    <div class="chips" id="growChips">
+      <button type="button" data-g="开花坐果" class="on">开花坐果</button>
+      <button type="button" data-g="膨果着色">膨果着色</button>
+      <button type="button" data-g="采前确认">采前确认</button>
+    </div>
+    <div class="panel on" data-panel="开花坐果">
+      <ul class="list">
+        <li>日期 + 天气一句 + 树号/品种。</li>
+        <li>一张近景（花/幼果）+ 一张园景。</li>
+        <li>人话：这周做了什么（疏花/浇水），不写药名剂量广告。</li>
+      </ul>
+    </div>
+    <div class="panel" data-panel="膨果着色">
+      <ul class="list">
+        <li>果径大概变化（目测即可）。</li>
+        <li>预计采收窗口（周级，不写死到某日）。</li>
+      </ul>
+    </div>
+    <div class="panel" data-panel="采前确认">
+      <ul class="list">
+        <li>确认保底斤数与快递/自提方式。</li>
+        <li>采摘邀请：能来/不能来的备选（寄果）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="week">
+    <h2>⑤ 七日进度（本机点亮）</h2>
+    <p class="hint">每保存一次自检，点亮当天。用于自己坚持发群/回消息，不是刷量后台。</p>
+    <div class="week" id="weekBar"></div>
+  </section>
+
+  <section id="book">
+    <h2>⑥ 留下意向锁位草稿</h2>
+    <p class="hint">对象：沈阳及周边有孩子、平时会买水果的家庭；或只要鲜果箱的个人。同学群点赞不算有效意向。</p>
+    <div class="row"><input type="text" id="name" placeholder="怎么称呼（如：沈河·王妈妈）" maxlength="20" /></div>
+    <div class="row"><input type="tel" id="phone" inputmode="numeric" maxlength="11" placeholder="11 位手机号" /></div>
+    <div class="row">
+      <select id="want">
+        <option value="9.9意向锁位">9.9 意向锁位（先占名额）</option>
+        <option value="59预售箱">想了解 59 预售约 5 斤</option>
+        <option value="99认养">想了解 99 认养一棵树</option>
+      </select>
+    </div>
+    <div class="row"><input type="text" id="city" maxlength="30" placeholder="所在城区（如：沈阳浑南）" /></div>
+    <div class="row"><textarea id="extra" rows="3" maxlength="200" placeholder="孩子大概年龄 / 能否接受周末采摘 / 其他（选填）"></textarea></div>
+    <div class="row"><button type="button" class="btn" id="btnBook">提交意向草稿</button></div>
+    <div id="bookMsg" class="hint"></div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>常见问</h2>
+    <details open>
+      <summary>现在付款了吗？</summary>
+      <p>没有。本页只存浏览器本机草稿，方便课程验证与后续微信对接；真实 9.9 是否收、怎么退，当面/电话说清再付。</p>
+    </details>
+    <details>
+      <summary>是不是全国连锁果园？</summary>
+      <p>不是。就是老家两亩 + 村里熟人果农的小闭环，优点是来源清楚，缺点是产能有限——所以先做意向锁位。</p>
+    </details>
+    <details>
+      <summary>数据存在哪？</summary>
+      <p>localStorage 本机；清空站点数据即删除。不会上传服务器。</p>
+    </details>
+  </section>
+
+  <section id="local">
+    <h2>本机记录</h2>
+    <div id="list" class="hint">暂无记录。先完成意向自检五项。</div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="sec" id="btnExport">导出本机 JSON</button>
+      <button type="button" class="ghost" id="btnClear">清空本机数据</button>
+    </div>
+  </section>
+
+  <footer>
+    果园小径 · 路径B MVP · 学号 2024169003 · 刘依萌 · 园艺学院草业科学 · 电话 13889148705<br />
+    公网地址（复制勿带多余换行）：https://hjw-create.github.io/liuym-guoyuan-mvp/<br />
+    边界：认养/预售意向验证；本页不收款、不宣称有机认证、不保证精确产量日期。
+  </footer>
+</div>
+<script>
+(function(){
+  const KEY='liuym-guoyuan-mvp-v1';
+  const whoTips={
+    '沈阳家长·想溯源':'沈阳家长：优先看生长照片与采摘邀请规则，再决定认养还是预售箱。',
+    '想带孩子接触土地':'带娃向：强调两次生长记录 + 一次采摘邀请的可执行性，不夸大「农学课程」。',
+    '只要当季鲜果箱':'鲜果箱向：讲清定金、发货顺序与品类当季确认，少推认养。',
+    '先观望':'观望：先完成自检五项即可，预约可留「先看记录」。'
+  };
+  let who='沈阳家长·想溯源';
+  const $=id=>document.getElementById(id);
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"checks":[],"books":[],"days":{}}')}catch(e){return{checks:[],books:[],days:{}}}};
+  const save=d=>localStorage.setItem(KEY,JSON.stringify(d));
+  let data=load();
+
+  function refreshStats(){
+    $('stChecks').textContent=String(data.checks.length);
+    $('stBooks').textContent=String(data.books.length);
+    $('stDays').textContent=String(Object.keys(data.days||{}).length);
+  }
+  function renderList(){
+    const el=$('list');
+    if(!data.checks.length && !data.books.length){el.textContent='暂无记录。先完成意向自检五项。';return}
+    const parts=[];
+    data.checks.slice().reverse().slice(0,8).forEach(c=>{
+      parts.push('<div class="quote">自检 '+c.date+' · '+c.who+' · '+c.note+'</div>');
+    });
+    data.books.slice().reverse().slice(0,5).forEach(b=>{
+      parts.push('<div class="quote">意向 '+b.date+' · '+b.name+' · '+b.want+' · '+b.phone.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2')+'</div>');
+    });
+    el.innerHTML=parts.join('')||'暂无记录。';
+  }
+  function renderWeek(){
+    const box=$('weekBar'); box.innerHTML='';
+    const today=new Date();
+    for(let i=6;i>=0;i--){
+      const d=new Date(today); d.setDate(today.getDate()-i);
+      const key=d.toISOString().slice(0,10);
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.textContent=(d.getMonth()+1)+'/'+d.getDate();
+      if(data.days&&data.days[key]) btn.classList.add('done');
+      if(i===0) btn.classList.add('today');
+      box.appendChild(btn);
+    }
+  }
+  function updateProg(){
+    const n=[...document.querySelectorAll('.ck')].filter(x=>x.checked).length;
+    $('progText').textContent=n+'/5';
+    $('progBar').style.width=(n/5*100)+'%';
+  }
+  document.querySelectorAll('#whoChips button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#whoChips button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      who=btn.getAttribute('data-w');
+      $('whoTip').textContent=whoTips[who]||'';
+    });
+  });
+  document.querySelectorAll('#growChips button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#growChips button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const g=btn.getAttribute('data-g');
+      document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', p.getAttribute('data-panel')===g));
+    });
+  });
+  document.querySelectorAll('.ck').forEach(ck=>ck.addEventListener('change',updateProg));
+  $('btnResetCk').onclick=()=>{
+    document.querySelectorAll('.ck').forEach(c=>c.checked=false);
+    $('note').value=''; updateProg(); $('saveMsg').textContent='';
+  };
+  $('btnSave').onclick=()=>{
+    const cks=[...document.querySelectorAll('.ck')];
+    if(cks.some(c=>!c.checked)){$('saveMsg').className='err';$('saveMsg').textContent='请勾齐五项后再保存';return}
+    const note=$('note').value.trim();
+    if(!note){$('saveMsg').className='err';$('saveMsg').textContent='请写一句最在意的事';return}
+    const date=new Date().toISOString().slice(0,10);
+    data.checks.push({date,who,note,ts:Date.now()});
+    data.days=data.days||{}; data.days[date]=1;
+    save(data); refreshStats(); renderList(); renderWeek();
+    $('saveMsg').className='ok';$('saveMsg').textContent='已保存到本机。可继续提交意向草稿。';
+  };
+  $('btnBook').onclick=()=>{
+    const name=$('name').value.trim();
+    const phone=$('phone').value.trim();
+    const want=$('want').value;
+    const city=$('city').value.trim();
+    const extra=$('extra').value.trim();
+    const msg=$('bookMsg');
+    if(!name){msg.className='err';msg.textContent='请填写称呼';return}
+    if(!/^1\d{10}$/.test(phone)){msg.className='err';msg.textContent='请填写 11 位有效手机号';return}
+    data.books.push({date:new Date().toISOString().slice(0,10),name,phone,want,city,extra,who,ts:Date.now()});
+    save(data); refreshStats(); renderList();
+    msg.className='ok';msg.textContent='意向草稿已存本机。真实 9.9 锁位请微信对接后再付；本页不构成成交。';
+  };
+  $('btnExport').onclick=()=>{
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='liuym-guoyuan-mvp-local.json'; a.click();
+  };
+  $('btnClear').onclick=()=>{
+    if(!confirm('确认清空本机自检与意向草稿？')) return;
+    data={checks:[],books:[],days:{}}; save(data);
+    refreshStats(); renderList(); renderWeek();
+  };
+  updateProg(); refreshStats(); renderList(); renderWeek();
+})();
+</script>
+</body>
+</html>
